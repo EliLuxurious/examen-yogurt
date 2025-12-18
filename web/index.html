@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yogures Vakimu Style</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Vakimu</div>
+        <ul class="nav-links">
+            <li><a href="#" onclick="mostrarTab('inicio')" class="active">Inicio</a></li>
+            <li><a href="#" onclick="mostrarTab('catalogo')">Nuestros Productos</a></li>
+            <li><a href="#" onclick="mostrarTab('pedidos')">Hacer Pedido</a></li>
+            <li><a href="#" onclick="mostrarTab('rastreo')">Rastreo</a></li>
+        </ul>
+        <div class="nav-icons">
+            <span>👤</span>
+            <span>🛒</span>
+        </div>
+    </nav>
+
+    <section id="inicio" class="tab-content active">
+        <div class="hero-banner">
+            <div class="hero-text">
+                <h2>NUEVOS <br><span>SABORES</span></h2>
+                <p>Alcanza tu máximo rendimiento con 0% Grasa y 0% Azúcar.</p>
+                <button class="btn-primary" onclick="mostrarTab('catalogo')">¡PRUÉBALO AHORA!</button>
+            </div>
+            <div class="hero-image">
+                <div class="circle-bg"></div>
+                <img src="img/MOCKUP_500G-QUARK-FRESA-CENTRO.webp" alt="Yogurt Fresa" style="max-height: 400px;"> 
+                <div class="circle-bg"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="catalogo" class="tab-content">
+        <div class="container">
+            <h2 class="section-title">NUESTROS MEJORES YOGURES</h2>
+            <button class="btn-secondary" onclick="cargarCatalogo()">🔄 Actualizar Catálogo</button>
+            <div id="lista-productos" class="grid-productos">
+                <p style="text-align:center; width:100%;">Cargando productos...</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="pedidos" class="tab-content">
+        <div class="container">
+            <h2 class="section-title">REALIZAR COMPRA</h2>
+            <div class="form-box">
+                <div class="form-group">
+                    <label>Tu nombre:</label>
+                    <input type="text" id="cliente" placeholder="Ej: Juan Pérez">
+                </div>
+                <div class="form-group">
+                    <label>Dirección de entrega:</label>
+                    <input type="text" id="direccion" placeholder="Ej: Av. Universitaria 123">
+                </div>
+                
+                <div class="info-producto-seleccionado">
+                    <p>Producto seleccionado: <strong id="prod-sel-nombre">Ninguno</strong></p>
+                    <p>Precio: <strong id="prod-sel-precio">$0.00</strong></p>
+                    <input type="hidden" id="prod-sel-id">
+                </div>
+
+                <button class="btn-primary full-width" onclick="confirmarCompra()">CONFIRMAR PEDIDO</button>
+                <div id="resumen-compra"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rastreo" class="tab-content">
+        <div class="container">
+            <h2 class="section-title">RASTREAR TU PEDIDO</h2>
+            <div class="form-box">
+                <div class="search-bar">
+                    <input type="number" id="input-rastreo" placeholder="Ingresa tu ID de pedido">
+                    <button class="btn-primary" onclick="rastrearPedido()">🔍</button>
+                </div>
+                <div id="resultado-rastreo" class="result-box"></div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+
+# --- Terraform ---
+# Directorio local de plugins y estado
+.terraform/
+# Archivos de estado (contienen info sensible de tu infraestructura)
+terraform.tfstate
+*.tfstate
+*.tfstate.backup
+# Archivos de variables (pueden tener claves secretas)
+*.tfvars
+# Archivo de bloqueo de dependencias (opcional, a veces se versiona, pero seguro ignorarlo si hay conflictos)
+.terraform.lock.hcl
+
+# --- IDEs y Editores ---
+.vscode/
+.idea/
+*.swp
+
+# --- Sistema Operativo ---
+.DS_Store
+Thumbs.db
+
+# --- Proyecto Yogures (Docker & Datos) ---
+# Ignorar las bases de datos locales montadas en volúmenes
+datos_db/
+# Ignorar archivos de logs si los hubiera
+*.log

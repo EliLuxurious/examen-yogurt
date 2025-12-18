@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  # --- MICROSERVICIO 1: CATÁLOGO ---
+  ms-catalogo:
+    build: ./services/catalogo
+    container_name: ms-catalogo
+    volumes:
+      - ./datos_db/catalogo:/app/data
+    networks:
+      - red-yogures
+
+  # --- MICROSERVICIO 2: VENTAS ---
+  ms-ventas:
+    build: ./services/ventas
+    container_name: ms-ventas
+    volumes:
+      - ./datos_db/ventas:/app/data
+    networks:
+      - red-yogures
+
+  # --- MICROSERVICIO 3: LOGÍSTICA ---
+  ms-logistica:
+    build: ./services/logistica
+    container_name: ms-logistica
+    volumes:
+      - ./datos_db/logistica:/app/data
+    networks:
+      - red-yogures
+
+# --- FRONTEND  ---
+  frontend:
+    build: ./web # Construye desde la carpeta web/frontend
+    container_name: frontend-app
+    networks:
+      - red-yogures
+
+  # --- API GATEWAY ---
+  gateway:
+    image: nginx:alpine
+    container_name: gateway
+    ports:
+      - "8080:80"
+    volumes:
+      - ./infrastructure/gateway/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - ms-catalogo
+      - ms-ventas
+      - ms-logistica
+      - frontend
+    networks:
+      - red-yogures
+
+networks:
+  red-yogures:
+    driver: bridge
